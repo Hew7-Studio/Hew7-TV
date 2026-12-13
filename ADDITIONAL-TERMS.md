@@ -41,4 +41,4 @@ including the right to distribute or change Hew7 TV.
 ## Earlier versions
 
 Version 2.0.198 and earlier were released under the Apache License 2.0, and copies of
-those versions remain under that licence. These terms apply to everything from this version on.
+those versions remain under that licence. These terms apply to version 2.0.204 and everything after it.

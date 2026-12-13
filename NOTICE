@@ -20,3 +20,9 @@ set Hew7 offers, so Hew7 TV can match the font chosen in Hew7:
   - Poppins - Copyright Indian Type Foundry
   - Quicksand - Copyright The Quicksand Project Authors
   The fonts are bundled unmodified and are not sold on their own.
+
+Third-party code kept in this repository under its own licence: the FFmpeg audio decoder wrapper
+from AndroidX Media3 (app/src/main/java/androidx/media3/decoder/ffmpeg, Apache License 2.0) and
+the Gradle wrapper scripts (gradlew, gradlew.bat, Apache License 2.0). The Apache License 2.0 text
+is in desktop/packaging/licences/LICENSE.Apache-2.0. FFmpeg itself is under the LGPL; see
+third_party/ffmpeg.

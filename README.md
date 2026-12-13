@@ -27,7 +27,9 @@ the channels are public test streams, and the TV guide is made up for the demo.
 
 ## Install with ADB
 
-Hew7 TV can be installed from a Windows PC over the home network, with no USB stick or app store.
+Hew7 TV can be installed over the home network from a Windows PC, a Mac or an Android phone, with no
+USB stick or app store. To put it on the phone itself, just open the `.apk` on the phone and allow
+the install when Android asks; no ADB is needed for that.
 
 **1. Turn on debugging on the device** (once):
 
@@ -37,7 +39,7 @@ Hew7 TV can be installed from a Windows PC over the home network, with no USB st
 | Fire TV | Settings → My Fire TV → About → select the device name 7 times. Then Developer options → turn on **ADB debugging**. The IP address is in About → Network. |
 | Android phone (11 or newer) | Settings → About phone → tap **Build number** 7 times. Then Developer options → turn on **Wireless debugging** and open it: note the **IP address & Port**, and choose **Pair device with pairing code** for the pairing address and code. |
 
-**2. On the PC**, get Google's [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
+**2a. From a Windows PC**, get Google's [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools)
 (it contains `adb`) and the Hew7 TV `.apk` from [Releases](../../releases). Then, in PowerShell:
 
 ```powershell
@@ -50,10 +52,43 @@ Hew7 TV can be installed from a Windows PC over the home network, with no USB st
 
 Or with `adb` alone: `adb connect 192.168.1.50:5555`, then `adb install -r Hew7-TV-2.0.x.apk`.
 
-**3. Accept the prompt** "Allow debugging?" on the device the first time (tick *Always allow from this
-computer*). Running the same command again updates the app and keeps your settings and sign-ins.
+**2b. From a Mac**, install `adb` with [Homebrew](https://brew.sh) (`brew install android-platform-tools`),
+or unzip Google's [Platform-Tools for Mac](https://developer.android.com/tools/releases/platform-tools)
+and run `./adb` from that folder. Download the `.apk` from [Releases](../../releases), then in Terminal:
 
-> Debugging lets any PC you allow control the device. Allow only your own PC, and turn debugging off
+```sh
+cd ~/Downloads
+
+# A TV or Fire TV:
+adb connect 192.168.1.50:5555
+adb install -r Hew7-TV-2.0.x.apk
+
+# A phone or Google TV with Wireless debugging (pairing is needed once):
+adb pair 192.168.1.60:37099 123456
+adb connect 192.168.1.60:41235
+adb install -r Hew7-TV-2.0.x.apk
+```
+
+**2c. From an Android phone** (to install on a TV): get [Termux](https://f-droid.org/packages/com.termux/)
+from F-Droid (the Play Store version is out of date), download the `.apk` from [Releases](../../releases)
+on the phone, then in Termux:
+
+```sh
+pkg install android-tools   # adds adb, once
+termux-setup-storage        # lets Termux read your Downloads folder, once
+cd ~/storage/downloads
+
+adb connect 192.168.1.50:5555
+adb install -r Hew7-TV-2.0.x.apk
+```
+
+For a Google TV with Wireless debugging, run `adb pair <pairing address> <code>` and then
+`adb connect <IP address & Port>` first, as on the Mac. The phone and the TV must be on the same Wi-Fi.
+
+**3. Accept the prompt** "Allow debugging?" on the device the first time (tick *Always allow from this
+computer*, or *from this device* when it is a phone). Running the same command again updates the app and keeps your settings and sign-ins.
+
+> Debugging lets any computer or phone you allow control the device. Allow only your own, and turn debugging off
 > again in Developer options when you don't need it.
 
 ## Using Hew7 TV
@@ -190,6 +225,7 @@ Version 2.0.198 and earlier were released under the Apache License 2.0.
 right to use, and Hew7 Studio does not support piracy. The software is provided without any
 warranty (GPL sections 15 and 16), and Hew7 Studio is not responsible for how anyone uses it or
 any copy of it.
+
 The sound decoders in `third_party/ffmpeg` are FFmpeg, under the LGPL 2.1 (built without GPL parts);
 see [third_party/ffmpeg/README.md](third_party/ffmpeg/README.md).
 

@@ -92,13 +92,13 @@ sourceSets.main {
     kotlin.srcDir(buildInfo)
 }
 
-// Installed beside the app (in its "licences" folder): Hew7 TV's licence and notice, and the
+// Installed beside the app (in its "licences" folder): Hew7 TV's licence, additional terms and notice, and the
 // third-party notices, including FFmpeg's LGPL.
 val packagingResources = tasks.register<Sync>("packagingResources") {
     into(layout.buildDirectory.dir("packagingResources"))
     into("common/licences") {
         from("packaging/licences")
-        from(rootProject.file("LICENSE"), rootProject.file("NOTICE"))
+        from(rootProject.file("LICENSE"), rootProject.file("ADDITIONAL-TERMS.md"), rootProject.file("NOTICE"))
     }
     // libmpv and its libraries, built by third_party/mpv (not kept in git).
     into("windows/mpv") { from("packaging/mpv") }

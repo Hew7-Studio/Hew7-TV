@@ -97,4 +97,4 @@ Other libraries (Apache License 2.0 unless noted)
 The Java runtime in the runtime folder is OpenJDK (GPL 2.0 with the Classpath Exception); its own
 notices are in runtime\legal.
 
-The Apache License 2.0 is in LICENSE.
+The Apache License 2.0 text, which the libraries above under it come with, is in LICENSE.Apache-2.0.
