@@ -76,7 +76,7 @@ android {
 dependencies {
     constraints {
         // Media3 brings an older Guava with a known flaw (GHSA-xxph-c9ww-hj94); the fixed one is used instead.
-        implementation("com.google.guava:guava:33.7.2-android")
+        implementation("com.google.guava:guava:33.8.0-android")
     }
     implementation(project(":core"))
     implementation(project(":shared"))
