@@ -1,7 +1,7 @@
 # Every version is pinned here and nowhere else. Dependabot proposes updates as reviewed pull requests,
 # and gradle/verification-metadata.xml checks each downloaded file against its recorded checksum.
 [versions]
-agp = "9.3.3"
+agp = "9.5.3"
 kotlin = "2.4.10"
 composeBom = "2026.08.00"
 tvMaterial = "1.1.0"
