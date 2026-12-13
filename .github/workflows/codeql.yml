@@ -1,0 +1,53 @@
+name: CodeQL security scan
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Also by hand (Actions tab, or `gh workflow run`), for a branch with no pull request yet.
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    permissions:
+      # actions: read lets CodeQL look up this run (needed for a private repository).
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: github/codeql-action/init@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        with:
+          languages: java-kotlin
+          build-mode: manual
+      - uses: gradle/actions/setup-gradle@3f5f9adaf7d9fecd50b5935e54106014257a94e6 # v6.4.0
+      - name: Build for analysis
+        run: ./gradlew :core:jvmJar :app:assembleDebug :desktop:compileKotlin --no-daemon
+      # Results stay in this run: GitHub keeps CodeQL results only where Code Security is enabled, which
+      # a private repository on a personal account can't have. Findings are listed below instead, and an
+      # error-level one fails the job.
+      - uses: github/codeql-action/analyze@9b3254085494b55a0f7c4c2b3d2d52cc712ce370 # v4.39.1
+        with:
+          upload: never
+          output: codeql-results
+      - name: List CodeQL findings
+        shell: bash
+        run: |
+          shopt -s nullglob
+          files=(codeql-results/*.sarif)
+          [ ${#files[@]} -gt 0 ] || { echo "No CodeQL results file"; exit 1; }
+          jq -r '.runs[].results[] | "\(.level // "warning"): \(.ruleId) at \(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine) - \(.message.text[0:160])"' "${files[@]}"
+          errors=$(jq -s '[.[].runs[].results[] | select(.level == "error")] | length' "${files[@]}")
+          echo "Error-level findings: $errors"
+          [ "$errors" -eq 0 ]

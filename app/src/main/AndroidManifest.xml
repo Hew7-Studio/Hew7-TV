@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- To reach your provider and the movie database. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- To keep recording or downloading when you leave the app (shown as a notification). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+
+    <!-- One app for TVs and phones: the TV interface isn't required, nor is a touchscreen. -->
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <!-- Hew7, to match its theme and font (its signature is checked before anything is read). -->
+    <queries>
+        <package android:name="dev.hew7.launcher" />
+        <!-- Whether there's a file picker, to offer "Choose a Playlist File" (many TVs have none). -->
+        <intent>
+            <action android:name="android.intent.action.CREATE_DOCUMENT" />
+            <category android:name="android.intent.category.OPENABLE" />
+            <data android:mimeType="*/*" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.OPEN_DOCUMENT" />
+            <category android:name="android.intent.category.OPENABLE" />
+            <data android:mimeType="*/*" />
+        </intent>
+        <!-- Whether there's voice input, to offer voice search. -->
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+    </queries>
+
+    <!--
+      allowBackup off and the extraction rules below keep your provider login and history out of
+      cloud backups and device-to-device transfers.
+      Unencrypted connections are refused in code (RequestPolicy), except to a provider the viewer
+      explicitly agreed to use without encryption.
+    -->
+    <application
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:icon="@mipmap/ic_launcher"
+        android:banner="@drawable/banner"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Hew7TV">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:supportsPictureInPicture="true"
+            android:enableOnBackInvokedCallback="true"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden"
+            android:windowSoftInputMode="adjustPan">
+            <!-- Listed on a TV's home screen and in a phone's app list; a phone holds it in landscape. -->
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!--
+              Sent by Hew7 when the remote's Guide button is pressed while Hew7 TV is on screen
+              (the TV keeps that button for itself). It only opens the guide and carries no data.
+            -->
+            <intent-filter>
+                <action android:name="dev.hew7.tv.action.GUIDE" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- Recording and downloading in the background; not reachable by other apps. -->
+        <service
+            android:name=".record.RecordingService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync" />
+    </application>
+</manifest>

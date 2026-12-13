@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Only the TV's built-in certificate authorities are trusted (never ones a user or another app
+  installed), and certificates are always checked.
+
+  Plain http is allowed at this level only because Android can't add a host here at run time, and
+  some providers offer nothing else. Every request goes through RequestPolicy in code, which refuses
+  plain http to any host the viewer hasn't explicitly agreed to (after a clear warning), and checks
+  every redirect too.
+-->
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <base-config cleartextTrafficPermitted="true" tools:ignore="InsecureBaseConfiguration">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

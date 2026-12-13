@@ -1,0 +1,100 @@
+Hew7 TV for Windows - third-party software
+==========================================
+
+Hew7 TV's own code is licensed under the GNU GPL version 3 only (LICENSE), with additional terms
+(ADDITIONAL-TERMS.md). "Hew7", "Hew7 TV" and the
+Hew7 logo are trademarks of Hew7 Studio and are not covered by that licence (NOTICE).
+
+The Windows app also contains the software below, each under its own licence.
+
+
+FFmpeg (video and sound decoding)
+---------------------------------
+FFmpeg 7.1, as built by the Bytedeco project (javacpp-presets 1.5.11, Maven artifact
+org.bytedeco:ffmpeg:7.1-1.5.11, classifier windows-x86_64).
+
+  Licence: GNU Lesser General Public License, version 3 or later (COPYING.LGPLv3, which builds on
+           COPYING.GPLv3). Built without --enable-gpl and without --enable-nonfree.
+  Source:  FFmpeg 7.1 - https://ffmpeg.org/releases/ffmpeg-7.1.tar.xz
+           Build script, with the exact versions and download addresses of every library below -
+           https://github.com/bytedeco/javacpp-presets/tree/1.5.11/ffmpeg (cppbuild.sh)
+  Relinking: FFmpeg's libraries are separate DLLs (avcodec-61.dll, avformat-61.dll, avutil-59.dll,
+           swresample-5.dll, swscale-8.dll, avfilter-10.dll, avdevice-61.dll) inside the file
+           app\ffmpeg-7.1-1.5.11-windows-x86_64-<code>.jar in Hew7 TV's install folder (a zip file),
+           and can be replaced with your own build of the same version.
+
+This FFmpeg build includes these libraries, compiled into the DLLs above:
+
+  LAME (MP3)                          LGPL 2.0 or later
+  Speex                               BSD 3-Clause
+  opencore-amr (AMR-NB/WB)            Apache License 2.0
+  vo-amrwbenc                         Apache License 2.0
+  OpenSSL                             Apache License 2.0
+  OpenH264                            BSD 2-Clause
+  libvpx                              BSD 3-Clause
+  FreeType                            FreeType License (FTL)
+                                      Portions of this software are copyright (c) The FreeType
+                                      Project (www.freetype.org). All rights reserved.
+  Opus                                BSD 3-Clause
+  libxml2                             MIT
+  SRT                                 Mozilla Public License 2.0 (source: github.com/Haivision/srt)
+  libwebp                             BSD 3-Clause
+  libaom (AV1)                        BSD 2-Clause, with the Alliance for Open Media patent licence
+  SVT-AV1                             BSD 3-Clause Clear, with the Alliance for Open Media patent licence
+  zimg                                WTFPL
+  zlib                                zlib License
+  Intel Media SDK dispatcher (libmfx) MIT
+  NVIDIA codec headers (nv-codec)     MIT
+
+Hew7 TV only lets FFmpeg read plain http from its own guarded relay on this PC; the other network
+protocols and the capture devices in this build are never used.
+
+
+libmpv (the video player) and its libraries, in the mpv folder
+--------------------------------------------------------------
+mpv 0.41.0, built as a library with GPL parts left out (meson option gpl=false), on FFmpeg 7.1.2
+built by Hew7 Studio: LGPL only, with just the http, tcp and crypto protocols.
+
+  Licence: mpv - GNU Lesser General Public License, version 2.1 or later; FFmpeg - LGPL 2.1 or
+           later (COPYING.LGPLv3 holds the LGPL text; version 2.1's terms are at
+           https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html).
+  Source:  mpv - https://github.com/mpv-player/mpv/tree/v0.41.0
+           FFmpeg - https://ffmpeg.org/releases/ffmpeg-7.1.2.tar.xz
+           The exact build steps are in the Hew7 TV source, third_party/mpv.
+  Relinking: every library here is a separate DLL in the mpv folder and can be replaced with your own
+           build of the same version.
+
+Libraries libmpv uses (from the MSYS2 project's packages; source at https://packages.msys2.org):
+
+  libplacebo, FriBidi, GLib, libiconv, libintl (gettext)   LGPL 2.1 or later
+  libass                              ISC
+  FreeType                            FreeType License (FTL); see the credit above
+  HarfBuzz, Fontconfig, expat, libdovi, Little CMS 2   MIT
+  Graphite2                           LGPL 2.1 or later (chosen from its licence options)
+  uchardet                            LGPL 2.1 or later (chosen from its licence options)
+  dav1d, PCRE2, bzip2                 BSD
+  Brotli                              MIT
+  libpng                              libpng License
+  zlib, libunibreak                   zlib License
+  shaderc, SPIRV-Cross                Apache License 2.0
+  winpthreads                         MIT and ZPL 2.1
+  libgcc, libstdc++                   GPL 3 with the GCC Runtime Library Exception (which allows this use)
+
+
+Other libraries (Apache License 2.0 unless noted)
+-------------------------------------------------
+  JavaCV and JavaCPP (Bytedeco)       Apache License 2.0
+  JNA, JNA Platform                   Apache License 2.0 (dual-licensed; used under Apache 2.0)
+  Compose Multiplatform, Skiko        Apache License 2.0 (Skiko contains Skia: BSD 3-Clause)
+  AndroidX SQLite (bundled driver)    Apache License 2.0; SQLite itself is in the public domain
+  AndroidX Lifecycle                  Apache License 2.0
+  Kotlin, kotlinx.coroutines, kotlinx.serialization   Apache License 2.0
+  OkHttp, Okio                        Apache License 2.0
+  Coil                                Apache License 2.0
+  Fonts (DM Sans, Inter, Lexend, Manrope, Nunito, Outfit, Poppins, Quicksand)
+                                      SIL Open Font License 1.1 (see NOTICE)
+
+The Java runtime in the runtime folder is OpenJDK (GPL 2.0 with the Classpath Exception); its own
+notices are in runtime\legal.
+
+The Apache License 2.0 is in LICENSE.

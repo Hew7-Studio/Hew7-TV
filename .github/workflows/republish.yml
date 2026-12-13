@@ -1,0 +1,32 @@
+name: Re-publish a release
+
+# Publishes an existing release again, with the same tag, notes and files, as GitHub's own bot.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag, e.g. v2.0.204
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  republish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Re-publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Not a release tag"; exit 1; }
+          mkdir files
+          gh release download "$TAG" --dir files
+          gh release view "$TAG" --json name,body > release.json
+          (cd files && sha256sum *)
+          gh release delete "$TAG" --yes
+          gh release create "$TAG" files/* --verify-tag --latest \
+            --title "$(jq -r .name release.json)" --notes "$(jq -r .body release.json)"

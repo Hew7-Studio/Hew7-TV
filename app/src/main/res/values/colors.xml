@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light theme values from design/tokens.json; the full theme arrives with the first screens. -->
+    <color name="bg">#FFE4E0D8</color>
+    <!-- Hew7's dusk, behind the app icon. -->
+    <color name="ic_launcher_background">#FF191B23</color>
+</resources>

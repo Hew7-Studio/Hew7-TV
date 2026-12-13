@@ -1,0 +1,194 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 8251c29..720914b 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -1,5 +1,12 @@
+ # Hew7 changelog
+ 
++## 1.0.2 — 27 October 2026
++
++**Hew7 TV link-up:** Hew7 TV can now match Hew7's look. Hew7 shares, read-only, whether it is
++light or dark right now (Auto follows sunrise and sunset) and its font; nothing else is shared.
++While Hew7 TV is on screen, the remote's **Guide** button (which the TV otherwise keeps for
++itself) opens Hew7 TV's guide. Needs Hew7 Helper on.
++
+ ## 1.0.1 — 26 October 2026
+ 
+ **Hew7 Helper status everywhere it's needed:** Running Apps, Quick Settings, Power, Remote Buttons
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index 1069af4..52c279e 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -21,8 +21,8 @@ android {
+         minSdk = 26
+         targetSdk = 36
+         // Every Play upload needs a higher versionCode; versionName is what people see.
+-        versionCode = 2
+-        versionName = "1.0.1"
++        versionCode = 3
++        versionName = "1.0.2"
+     }
+ 
+     signingConfigs {
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index cc8755c..771c94b 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -39,6 +39,8 @@
+             <action android:name="com.android.tv.action.VIEW_INPUTS" />
+         </intent>
+         <package android:name="com.tcl.settings" />
++        <!-- Hew7 TV: its Guide button is handed over while it's on screen. -->
++        <package android:name="dev.hew7.tv" />
+     </queries>
+ 
+     <application
+@@ -89,6 +91,14 @@
+                 android:resource="@xml/hew7_helper" />
+         </service>
+ 
++        <!-- Read-only: Hew7's current light/dark theme and font, for apps that match Hew7's look. -->
++        <provider
++            android:name=".data.AppearanceProvider"
++            android:authorities="dev.hew7.launcher.appearance"
++            android:exported="true"
++            android:grantUriPermissions="false"
++            tools:ignore="ExportedContentProvider" />
++
+         <service
+             android:name=".dream.WeatherDream"
+             android:exported="true"
+diff --git a/app/src/main/java/dev/hew7/launcher/CloseHelperService.kt b/app/src/main/java/dev/hew7/launcher/CloseHelperService.kt
+index d0177ff..308742e 100644
+--- a/app/src/main/java/dev/hew7/launcher/CloseHelperService.kt
++++ b/app/src/main/java/dev/hew7/launcher/CloseHelperService.kt
+@@ -60,14 +60,29 @@ class CloseHelperService : AccessibilityService() {
+     override fun onServiceConnected() {
+         instance = this
+         AppButtons.listen(this)
++        RemoteKeys.guideForwarder = ::openHew7TvGuide
+     }
+ 
+     override fun onDestroy() {
+         removeCover()
+         if (instance === this) instance = null
++        RemoteKeys.guideForwarder = null
+         super.onDestroy()
+     }
+ 
++    /** Opens Hew7 TV's guide, but only when Hew7 TV is the app on screen. */
++    private fun openHew7TvGuide(): Boolean {
++        val front = rootInActiveWindow?.packageName?.toString()
++            ?: windows.firstOrNull { it.isActive }?.root?.packageName?.toString()
++        if (front != HEW7_TV) return false
++        return runCatching {
++            startActivity(
++                Intent(HEW7_TV_GUIDE).setPackage(HEW7_TV)
++                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
++            )
++        }.isSuccess
++    }
++
+     override fun onInterrupt() = Unit
+ 
+     /**
+@@ -399,6 +414,8 @@ class CloseHelperService : AccessibilityService() {
+     companion object {
+         private const val SETTINGS_PKG = "com.android.tv.settings"
+         private const val ENTRY = "entry"
++        private const val HEW7_TV = "dev.hew7.tv"
++        private const val HEW7_TV_GUIDE = "dev.hew7.tv.action.GUIDE"
+ 
+         var instance: CloseHelperService? = null
+             private set
+diff --git a/app/src/main/java/dev/hew7/launcher/RemoteKeys.kt b/app/src/main/java/dev/hew7/launcher/RemoteKeys.kt
+index 2727f20..12faa95 100644
+--- a/app/src/main/java/dev/hew7/launcher/RemoteKeys.kt
++++ b/app/src/main/java/dev/hew7/launcher/RemoteKeys.kt
+@@ -33,6 +33,11 @@ object RemoteKeys {
+      */
+     var appOpener: ((String) -> Boolean)? = null
+ 
++    /** Opens Hew7 TV's guide if Hew7 TV is in front; returns false otherwise (set by the Hew7 Helper). */
++    var guideForwarder: (() -> Boolean)? = null
++
++    private val GUIDE_BUTTONS = setOf("GUIDE", "TCL_EPG")
++
+     /** Returns true if Hew7 used the press (it then goes no further). */
+     fun onKey(event: KeyEvent): Boolean {
+         val code = event.keyCode
+@@ -48,6 +53,14 @@ object RemoteKeys {
+             used += code
+             return true
+         }
++        // The TV keeps the Guide button for itself, so apps never see it. While Hew7 TV is in
++        // front, Hew7 hands it to Hew7 TV's guide instead (and does nothing anywhere else).
++        if (learner == null && event.repeatCount == 0 && RemoteButtons.name(code) in GUIDE_BUTTONS &&
++            guideForwarder?.invoke() == true
++        ) {
++            used += code
++            return true
++        }
+         if (!homeInFront || !::prefs.isInitialized || !RemoteButtons.isAssignable(code)) return false
+         if (event.repeatCount > 0) return code in used
+ 
+diff --git a/app/src/main/java/dev/hew7/launcher/data/AppearanceProvider.kt b/app/src/main/java/dev/hew7/launcher/data/AppearanceProvider.kt
+new file mode 100644
+index 0000000..c48cc27
+--- /dev/null
++++ b/app/src/main/java/dev/hew7/launcher/data/AppearanceProvider.kt
+@@ -0,0 +1,54 @@
++package dev.hew7.launcher.data
++
++import android.content.ContentProvider
++import android.content.ContentValues
++import android.content.UriMatcher
++import android.database.Cursor
++import android.database.MatrixCursor
++import android.net.Uri
++import dev.hew7.launcher.ui.LauncherFont
++import java.time.LocalTime
++
++/**
++ * Lets apps made for Hew7 (Hew7 TV first) look like Hew7: it answers one question, "is Hew7 light
++ * or dark right now, and in which font?", and nothing else. Read-only: every write is refused.
++ *
++ * What it shares isn't private (a theme and a font name), so any app may read it; apps that rely
++ * on it should check that this provider really belongs to Hew7 (Hew7 TV pins Hew7's signing
++ * certificate before reading).
++ */
++class AppearanceProvider : ContentProvider() {
++
++    override fun onCreate(): Boolean = true
++
++    override fun query(uri: Uri, projection: Array<out String>?, selection: String?, selectionArgs: Array<out String>?, sortOrder: String?): Cursor? {
++        if (matcher.match(uri) != APPEARANCE) return null
++        val context = context ?: return null
++        val prefs = Prefs(context)
++        val dark = when (prefs.themeMode) {
++            ThemeMode.LIGHT -> false
++            ThemeMode.DARK -> true
++            // The same rule as the home screen: night between sunset and sunrise.
++            ThemeMode.AUTO -> Weather.fromJson(prefs.cachedWeather)?.isNightAt(LocalTime.now())
++                ?: LocalTime.now().let { it.hour < 7 || it.hour >= 19 }
++        }
++        return MatrixCursor(arrayOf(COLUMN_THEME, COLUMN_FONT), 1).apply {
++            addRow(arrayOf(if (dark) "DARK" else "LIGHT", LauncherFont.from(prefs.font).name))
++        }
++    }
++
++    override fun getType(uri: Uri): String? = null
++    override fun insert(uri: Uri, values: ContentValues?): Uri? = throw UnsupportedOperationException("read-only")
++    override fun update(uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<out String>?): Int =
++        throw UnsupportedOperationException("read-only")
++    override fun delete(uri: Uri, selection: String?, selectionArgs: Array<out String>?): Int =
++        throw UnsupportedOperationException("read-only")
++
++    companion object {
++        const val AUTHORITY = "dev.hew7.launcher.appearance"
++        const val COLUMN_THEME = "theme"
++        const val COLUMN_FONT = "font"
++        private const val APPEARANCE = 1
++        private val matcher = UriMatcher(UriMatcher.NO_MATCH).apply { addURI(AUTHORITY, "appearance", APPEARANCE) }
++    }
++}

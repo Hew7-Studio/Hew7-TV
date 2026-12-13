@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Android TV only uses the 320x180 dp launcher banner from drawable-xhdpi; the app icon is a vector. -->
+    <issue id="IconMissingDensityFolder" severity="ignore" />
+</lint>

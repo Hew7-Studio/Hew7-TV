@@ -1,0 +1,25 @@
+# Build output
+build/
+.gradle/
+.kotlin/
+.idea/
+local.properties
+*.iml
+
+# Signing secrets: never commit (and keep them outside this Google Drive folder)
+keystore.properties
+*.jks
+*.keystore
+
+# Credentials or provider details used while testing: never commit
+*.env
+test-provider.properties
+
+# libmpv and its libraries: built by third_party/mpv, never committed.
+desktop/packaging/mpv/
+
+# Knowledge graph built locally by graphify
+graphify-out/
+
+# Finished builds kept locally by tools/release.sh (last five of each)
+releases/

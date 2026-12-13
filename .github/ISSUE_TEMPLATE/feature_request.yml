@@ -1,0 +1,27 @@
+name: Feature idea
+description: Suggest something new or a better way to do something.
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Requests to add channels, playlists or providers will be closed. Hew7 TV is a player only.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like Hew7 TV to do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it help?
+      description: The problem it solves or the moment you missed it.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      multiple: true
+      options:
+        - TV (Android TV, Google TV, Fire TV)
+        - Phone
+        - Windows

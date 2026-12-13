@@ -1,0 +1,56 @@
+name: Bug report
+description: Something in Hew7 TV doesn't work as it should.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please don't post** your provider's address, login, playlist link, portal address, MAC address, stream links or IP address, here or in screenshots and logs. Cover them up first.
+        Security problems go through the private form in SECURITY.md, not an issue.
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - Android TV / Google TV
+        - Fire TV
+        - Android phone or tablet
+        - Windows
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Hew7 TV version
+      description: Shown in Settings, for example 2.0.204.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Device model and system version
+      placeholder: e.g. Chromecast with Google TV, Android 12
+  - type: dropdown
+    id: provider
+    attributes:
+      label: How your provider signs you in
+      options:
+        - Login (server, username and password)
+        - Playlist link (M3U)
+        - Package (several servers)
+        - MAG portal
+        - Playlist file
+        - Not related to a provider
+  - type: textarea
+    id: steps
+    attributes:
+      label: What you did
+      placeholder: 1. Open Video Club  2. Choose a film  3. Press Play
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened instead
+    validations:
+      required: true

@@ -1,0 +1,22 @@
+Hew7 TV
+Copyright 2026 Hew7 Studio
+
+This product's source code is licensed under the GNU General Public License, version 3 only
+(GPL-3.0-only, see LICENSE), with the additional terms in ADDITIONAL-TERMS.md: copies must show
+"Based on Hew7 TV by Hew7 Studio" in the app, must not pose as the original, and get no rights to
+the Hew7 names or logos.
+
+"Hew7", "Hew7 TV", "Hew7 Launcher" and "Hew7 Studio" are trademarks of Hew7 Studio, and the Hew7
+logo and brand artwork are the property of Hew7 Studio. They are NOT licensed under the GPL. See TRADEMARKS.md: anything built from this code must use a different name, logo and app ID.
+
+Fonts in app/src/main/res/font (SIL Open Font License 1.1 - https://openfontlicense.org), the same
+set Hew7 offers, so Hew7 TV can match the font chosen in Hew7:
+  - DM Sans - Copyright The DM Sans Project Authors
+  - Inter - Copyright The Inter Project Authors
+  - Lexend - Copyright The Lexend Project Authors
+  - Manrope - Copyright The Manrope Project Authors
+  - Nunito - Copyright The Nunito Project Authors
+  - Outfit - Copyright The Outfit Project Authors
+  - Poppins - Copyright Indian Type Foundry
+  - Quicksand - Copyright The Quicksand Project Authors
+  The fonts are bundled unmodified and are not sold on their own.
