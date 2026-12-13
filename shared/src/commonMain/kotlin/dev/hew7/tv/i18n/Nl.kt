@@ -349,6 +349,7 @@ internal fun dutch(): Array<String> = arrayOf(
     "Where Hew7 TV opens. Last Channel starts playing the channel you watched last, as a TV does when it's switched on.", "Waar Hew7 TV opent. Laatste zender speelt de zender die je het laatst keek, zoals een tv doet bij het aanzetten.",
     "Hew7 TV {}", "Hew7 TV {}",
     "An open-source TV player (GPL-3.0). It contains no channels: it plays only what your own provider offers.", "Een opensource-tv-speler (GPL-3.0). Er zitten geen zenders in: hij speelt alleen wat je eigen provider aanbiedt.",
+    "Hew7 Studio provides, hosts and checks no streams, playlists or providers, and is not responsible for anything played with this app. Watch only what you have the right to watch.", "Hew7 Studio levert, host en controleert geen streams, afspeellijsten of providers en is niet verantwoordelijk voor wat er met deze app wordt afgespeeld. Kijk alleen wat je mag bekijken.",
     "No ads, tracking or analytics. Hew7 TV connects only to your provider and the image addresses your provider lists.", "Geen advertenties, tracking of analyses. Hew7 TV maakt alleen verbinding met je provider en de afbeeldingsadressen die je provider opgeeft.",
     " The parental PIN is stored only as a salted hash.", " De pincode voor ouderlijk toezicht wordt alleen als gezouten hash opgeslagen.",
     "Hew7 is dark right now, in {}.", "Hew7 is nu donker, met {}.",

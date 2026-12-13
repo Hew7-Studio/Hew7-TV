@@ -426,6 +426,7 @@ fun SettingsPanel(
                         // The credit GPL-3.0 copies must keep (ADDITIONAL-TERMS.md): names and address stay untranslated.
                         Body("By Hew7 Studio · github.com/Hew7-Studio/Hew7-TV")
                         Body(tr("An open-source TV player (GPL-3.0). It contains no channels: it plays only what your own provider offers."))
+                        Body(tr("Hew7 Studio provides, hosts and checks no streams, playlists or providers, and is not responsible for anything played with this app. Watch only what you have the right to watch."))
                         Body(tr("No ads, tracking or analytics. Hew7 TV connects only to your provider and the image addresses your provider lists."))
                         Body(tr(Device.loginProtection) + tr(" The parental PIN is stored only as a salted hash."))
                         Body(tr(Device.decoderNotice))

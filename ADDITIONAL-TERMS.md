@@ -33,12 +33,27 @@ to anything confusingly similar, or to the Hew7 logos, icons, banners and other 
 A copy or modified version must use its own name, artwork and app ID. See
 [TRADEMARKS.md](TRADEMARKS.md).
 
+## 4. Content and liability (section 7(a) and 7(f))
+
+Hew7 TV is only a player. It contains no channels or other content, and Hew7 Studio does not
+provide, sell, host, check or control any stream, playlist, portal, provider or other content.
+
+- Hew7 Studio is not responsible or liable for any content played, recorded, downloaded or shared
+  with Hew7 TV or any work based on it, including stolen, pirated or otherwise illegal content, for
+  any provider a user chooses, or for any use that breaks a law or someone else's rights.
+- Each user is solely responsible for making sure they have the legal right to access what they
+  play.
+- Anyone who distributes Hew7 TV or a work based on it is solely responsible for their copy and how
+  it is offered and used, must keep this section, and must not present Hew7 Studio as responsible
+  for it.
+- Anyone who distributes a modified version and makes promises or takes on obligations of their own
+  to its recipients must indemnify Hew7 Studio against any liability those promises or obligations
+  create (section 7(f)).
+
+This adds to the disclaimer of warranty and the limitation of liability in sections 15 and 16 of
+the GPL; it does not take anything away from them.
+
 ## What happens if these terms are broken
 
 Under section 8 of the GPL, anyone who breaks these terms loses the rights the licence gave them,
 including the right to distribute or change Hew7 TV.
-
-## Earlier versions
-
-Version 2.0.198 and earlier were released under the Apache License 2.0, and copies of
-those versions remain under that licence. These terms apply to version 2.0.204 and everything after it.

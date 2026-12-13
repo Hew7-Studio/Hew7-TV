@@ -349,6 +349,7 @@ internal fun arabic(): Array<String> = arrayOf(
     "Where Hew7 TV opens. Last Channel starts playing the channel you watched last, as a TV does when it's switched on.", "مكان فتح Hew7 TV. «آخر قناة» تشغّل القناة التي شاهدتها آخر مرة، كما يفعل التلفزيون عند تشغيله.",
     "Hew7 TV {}", "Hew7 TV {}",
     "An open-source TV player (GPL-3.0). It contains no channels: it plays only what your own provider offers.", "مشغّل تلفزيون مفتوح المصدر (GPL-3.0). لا يحتوي على قنوات: يشغّل فقط ما يقدّمه مزوّدك.",
+    "Hew7 Studio provides, hosts and checks no streams, playlists or providers, and is not responsible for anything played with this app. Watch only what you have the right to watch.", "لا توفّر Hew7 Studio أي بث أو قوائم تشغيل أو مزوّدين ولا تستضيفها ولا تتحقق منها، وهي غير مسؤولة عن أي شيء يُشغَّل بهذا التطبيق. شاهد فقط ما يحق لك مشاهدته.",
     "No ads, tracking or analytics. Hew7 TV connects only to your provider and the image addresses your provider lists.", "بلا إعلانات أو تتبّع أو تحليلات. يتصل Hew7 TV بمزوّدك فقط وبعناوين الصور التي يذكرها.",
     " The parental PIN is stored only as a salted hash.", " يُخزَّن رمز PIN الأبوي كقيمة تجزئة مملّحة فقط.",
     "Hew7 is dark right now, in {}.", "Hew7 في الوضع الداكن الآن، بخط {}.",

@@ -349,6 +349,7 @@ internal fun turkish(): Array<String> = arrayOf(
     "Where Hew7 TV opens. Last Channel starts playing the channel you watched last, as a TV does when it's switched on.", "Hew7 TV'nin açıldığı yer. Son kanal, TV açıldığında olduğu gibi en son izlediğiniz kanalı oynatır.",
     "Hew7 TV {}", "Hew7 TV {}",
     "An open-source TV player (GPL-3.0). It contains no channels: it plays only what your own provider offers.", "Açık kaynaklı bir TV oynatıcısı (GPL-3.0). Kanal içermez: yalnızca kendi sağlayıcınızın sunduğunu oynatır.",
+    "Hew7 Studio provides, hosts and checks no streams, playlists or providers, and is not responsible for anything played with this app. Watch only what you have the right to watch.", "Hew7 Studio hiçbir yayın, oynatma listesi veya sağlayıcı sunmaz, barındırmaz ya da denetlemez ve bu uygulamayla oynatılan hiçbir şeyden sorumlu değildir. Yalnızca izleme hakkınız olanı izleyin.",
     "No ads, tracking or analytics. Hew7 TV connects only to your provider and the image addresses your provider lists.", "Reklam, izleme veya analiz yok. Hew7 TV yalnızca sağlayıcınıza ve sağlayıcınızın listelediği resim adreslerine bağlanır.",
     " The parental PIN is stored only as a salted hash.", " Ebeveyn PIN'i yalnızca tuzlanmış karma olarak saklanır.",
     "Hew7 is dark right now, in {}.", "Hew7 şu anda koyu modda, {} ile.",

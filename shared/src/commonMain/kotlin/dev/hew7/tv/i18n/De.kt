@@ -349,6 +349,7 @@ internal fun german(): Array<String> = arrayOf(
     "Where Hew7 TV opens. Last Channel starts playing the channel you watched last, as a TV does when it's switched on.", "Wo Hew7 TV startet. Letzter Sender spielt den zuletzt gesehenen Sender ab, wie ein Fernseher beim Einschalten.",
     "Hew7 TV {}", "Hew7 TV {}",
     "An open-source TV player (GPL-3.0). It contains no channels: it plays only what your own provider offers.", "Ein Open-Source-TV-Player (GPL-3.0). Er enthält keine Sender: Er spielt nur, was dein eigener Anbieter bereitstellt.",
+    "Hew7 Studio provides, hosts and checks no streams, playlists or providers, and is not responsible for anything played with this app. Watch only what you have the right to watch.", "Hew7 Studio stellt keine Streams, Playlists oder Anbieter bereit, hostet oder prüft sie nicht und ist für nichts verantwortlich, was mit dieser App abgespielt wird. Schau nur, was du rechtmäßig sehen darfst.",
     "No ads, tracking or analytics. Hew7 TV connects only to your provider and the image addresses your provider lists.", "Keine Werbung, kein Tracking, keine Analysen. Hew7 TV verbindet sich nur mit deinem Anbieter und den Bildadressen, die er angibt.",
     " The parental PIN is stored only as a salted hash.", " Die Kindersicherungs-PIN wird nur als gesalzener Hash gespeichert.",
     "Hew7 is dark right now, in {}.", "Hew7 ist gerade dunkel, mit {}.",

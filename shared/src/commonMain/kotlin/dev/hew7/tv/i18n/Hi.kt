@@ -349,6 +349,7 @@ internal fun hindi(): Array<String> = arrayOf(
     "Where Hew7 TV opens. Last Channel starts playing the channel you watched last, as a TV does when it's switched on.", "Hew7 TV कहाँ खुलता है। “पिछला चैनल” वही चैनल चलाता है जो आपने आख़िरी बार देखा, जैसे टीवी चालू होने पर करता है।",
     "Hew7 TV {}", "Hew7 TV {}",
     "An open-source TV player (GPL-3.0). It contains no channels: it plays only what your own provider offers.", "एक ओपन-सोर्स टीवी प्लेयर (GPL-3.0)। इसमें कोई चैनल नहीं: यह केवल वही चलाता है जो आपका प्रदाता देता है।",
+    "Hew7 Studio provides, hosts and checks no streams, playlists or providers, and is not responsible for anything played with this app. Watch only what you have the right to watch.", "Hew7 Studio कोई स्ट्रीम, प्लेलिस्ट या प्रदाता न देता है, न होस्ट करता है, न जाँचता है, और इस ऐप से चलाई गई किसी भी चीज़ के लिए ज़िम्मेदार नहीं है। केवल वही देखें जिसे देखने का आपको अधिकार है।",
     "No ads, tracking or analytics. Hew7 TV connects only to your provider and the image addresses your provider lists.", "कोई विज्ञापन, ट्रैकिंग या एनालिटिक्स नहीं। Hew7 TV केवल आपके प्रदाता और उसके बताए इमेज पतों से जुड़ता है।",
     " The parental PIN is stored only as a salted hash.", " पैरेंटल PIN केवल सॉल्टेड हैश के रूप में सेव होता है।",
     "Hew7 is dark right now, in {}.", "Hew7 अभी डार्क मोड में है, {} के साथ।",

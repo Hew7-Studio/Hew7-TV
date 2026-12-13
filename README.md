@@ -218,13 +218,22 @@ The source code is licensed under the [GNU GPL version 3](LICENSE) (GPL-3.0-only
   or Settings screen.
 - It must not claim to be Hew7 TV or an official Hew7 app, must be marked as changed, and must use
   its own name and logo ([TRADEMARKS.md](TRADEMARKS.md)).
+- It must keep the content and liability statement, and whoever shares it is responsible for it, not
+  Hew7 Studio.
 
-Version 2.0.198 and earlier were released under the Apache License 2.0.
+**Lawful use and content.** Hew7 TV is only a player. It contains no channels, films or other
+content, and Hew7 Studio does not provide, sell, host, check or control any stream, playlist,
+portal or provider. Everything Hew7 TV plays comes from a source the user adds themselves.
 
-**Lawful use.** Hew7 TV contains no channels or content. It is meant only for services you have the
-right to use, and Hew7 Studio does not support piracy. The software is provided without any
-warranty (GPL sections 15 and 16), and Hew7 Studio is not responsible for how anyone uses it or
-any copy of it.
+- Hew7 Studio is **not responsible** for any content played, recorded or shared with Hew7 TV or any
+  copy of it, including stolen, pirated or otherwise illegal content, or for any provider a user
+  chooses.
+- Use Hew7 TV only with services and content you have the legal right to watch. Making sure of that
+  is the user's own responsibility. Hew7 Studio does not support piracy in any form.
+- The software is provided "as is", without any warranty, and Hew7 Studio is not liable for any
+  damage or loss from using it (GPL sections 15 and 16, and the
+  [additional terms](ADDITIONAL-TERMS.md#4-content-and-liability-section-7a-and-7f)).
+- Anyone who shares a copy or a changed version is solely responsible for it, and for how it is used.
 
 The sound decoders in `third_party/ffmpeg` are FFmpeg, under the LGPL 2.1 (built without GPL parts);
 see [third_party/ffmpeg/README.md](third_party/ffmpeg/README.md).
