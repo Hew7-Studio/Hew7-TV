@@ -2,7 +2,7 @@
 # and gradle/verification-metadata.xml checks each downloaded file against its recorded checksum.
 [versions]
 agp = "9.3.3"
-kotlin = "2.4.10"
+kotlin = "2.5.0"
 composeBom = "2026.08.00"
 tvMaterial = "1.1.0"
 coreKtx = "1.19.0"
